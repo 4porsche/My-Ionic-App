@@ -1,0 +1,89 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+@import "tailwindcss";
+
+/* ==== Light theme ==== */
+:root {
+  --ion-background-color: #ffffff;
+  --ion-text-color: #111827;
+  --ion-card-background: #ffffff;
+
+  --ion-color-primary: #3b82f6;
+  --ion-color-primary-rgb: 59,130,246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+
+  /* Toolbar */
+  --ion-toolbar-background: var(--ion-background-color);
+  --ion-toolbar-color: var(--ion-text-color);
+  --ion-tab-bar-background: var(--ion-background-color);
+  --ion-tab-bar-color: #6b7280;
+  --ion-tab-bar-color-selected: var(--ion-color-primary);
+}
+
+/* ==== Dark theme ==== */
+:root[data-theme="dark"] {
+  --ion-background-color: #0b1220;
+  --ion-text-color: #e5e7eb;
+  --ion-card-background: #111827;
+
+  --ion-color-primary: #60a5fa;
+  --ion-color-primary-rgb: 96,165,250;
+  --ion-color-primary-contrast: #0b1220;
+  --ion-color-primary-contrast-rgb: 11,18,32;
+
+  --ion-toolbar-background: var(--ion-background-color);
+  --ion-toolbar-color: var(--ion-text-color);
+  --ion-tab-bar-background: var(--ion-background-color);
+  --ion-tab-bar-color: #9ca3af;
+  --ion-tab-bar-color-selected: #93c5fd;
+}
+
+:root {
+  --global-header-height: 56px;
+}
+
+html, body, ion-app, ion-content {
+  background: var(--ion-background-color) !important;
+  color: var(--ion-text-color) !important;
+}
+
+ion-card {
+  background: var(--ion-card-background);
+}

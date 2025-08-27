@@ -1,0 +1,67 @@
+<app-header title="IonicApp"></app-header>
+
+<ion-content class="p-4">
+  <h1 class="text-2xl font-semibold mb-4">Form</h1>
+
+  <!-- ========= FORM ========= -->
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4 mb-6">
+    <ion-item lines="full">
+      <ion-label position="stacked">Name <span class="text-red-600">*</span></ion-label>
+      <ion-input formControlName="name" placeholder="Product name" [clearInput]="true"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="showErr('name','required')">Name is required.</ion-text>
+    <ion-text color="danger" *ngIf="showErr('name','minlength')">Min 3 characters.</ion-text>
+
+    <ion-item lines="full">
+      <ion-label position="stacked">Description</ion-label>
+      <ion-textarea formControlName="desc" placeholder="Short description"></ion-textarea>
+    </ion-item>
+    <ion-text color="danger" *ngIf="showErr('desc','maxlength')">Max 400 characters.</ion-text>
+
+    <ion-item lines="full">
+      <ion-label position="stacked">Price <span class="text-red-600">*</span></ion-label>
+      <ion-input type="number" formControlName="price" placeholder="0"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="showErr('price','required')">Price is required.</ion-text>
+    <ion-text color="danger" *ngIf="showErr('price','min')">Price must be ≥ 0.</ion-text>
+
+    <ion-item lines="full">
+      <ion-label position="stacked">Image URL</ion-label>
+      <ion-input formControlName="image" placeholder="https://..."></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="showErr('image','pattern')">Invalid URL.</ion-text>
+
+    <div class="flex gap-2 pt-2">
+      <ion-button type="submit" [disabled]="form.invalid">{{ isEdit ? 'Save' : 'Create' }}</ion-button>
+      <ion-button type="button" color="medium" (click)="resetForm()" *ngIf="isEdit">Cancel</ion-button>
+    </div>
+  </form>
+
+  <div class="mb-3">
+    <ion-searchbar placeholder="Search products..."
+                   (ionInput)="q.set(($any($event.target).value ?? '').toString())"
+    >
+    </ion-searchbar>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <ion-card *ngFor="let p of filtered(); trackBy: trackById" class="overflow-hidden">
+      <img *ngIf="p.image" [src]="p.image" alt="" />
+      <ion-card-header>
+        <ion-card-title class="flex items-center justify-between">
+          <span>{{ p.name }}</span>
+          <ion-badge color="primary">{{ p.price | currency:'USD':'symbol':'1.0-0' }}</ion-badge>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="opacity-80 mb-3">{{ p.desc }}</p>
+        <div class="flex gap-2">
+          <ion-button size="small" (click)="edit(p)">Edit</ion-button>
+          <ion-button size="small" color="danger" (click)="remove(p)">Delete</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+  <app-footer></app-footer>
+

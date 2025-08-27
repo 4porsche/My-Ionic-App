@@ -1,0 +1,19 @@
+<app-header title="IonicApp"></app-header>
+<ion-content class="p-4">
+  <h1 class="text-2xl font-semibold mb-4">Settings</h1>
+
+  <ion-item lines="full">
+    <ion-label>Dark mode</ion-label>
+    <ion-toggle slot="end" [checked]="isDark()" (ionChange)="toggleDark($event)"></ion-toggle>
+  </ion-item>
+
+  <div class="mt-6 p-4 rounded-xl"
+       style="background: var(--ion-card-background, var(--ion-background-color)); color: var(--ion-text-color)">
+    <ul class="list-disc ml-5">
+      <li>Background: <code>--ion-background-color</code></li>
+      <li>Text: <code>--ion-text-color</code></li>
+      <li>Primary: <code>--ion-color-primary</code></li>
+    </ul>
+  </div>
+</ion-content>
+<app-footer></app-footer>

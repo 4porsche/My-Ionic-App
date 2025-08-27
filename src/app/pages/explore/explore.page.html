@@ -1,0 +1,73 @@
+<app-header title="IonicApp"></app-header>
+<ion-content class="p-4">
+  <ion-segment [(ngModel)]="view" (ionChange)="onSegmentChange()" class="mb-4">
+    <ion-segment-button value="cards">
+      <ion-icon name="grid-outline" class="mr-2"></ion-icon>
+      Card view
+    </ion-segment-button>
+    <ion-segment-button value="list">
+      <ion-icon name="list-outline" class="mr-2"></ion-icon>
+      List view
+    </ion-segment-button>
+  </ion-segment>
+
+  <div *ngIf="view === 'cards'" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <ion-card *ngFor="let p of products(); trackBy: trackById" class="overflow-hidden">
+      <img *ngIf="p.image" [src]="p.image" alt="" />
+      <ion-card-header>
+        <ion-card-title class="flex items-center justify-between">
+          <span>{{ p.name }}</span>
+          <ion-badge color="primary" class="ml-3 flex items-center gap-1">
+            <ion-icon name="pricetag-outline"></ion-icon>
+            {{ p.price | currency:'USD':'symbol':'1.0-0' }}
+          </ion-badge>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="mb-3 opacity-80">{{ p.desc }}</p>
+        <div class="flex gap-2">
+          <ion-button size="small" (click)="toggleFavorite(p)">
+            <ion-icon slot="start" [name]="p.favorite ? 'heart' : 'heart-outline'"></ion-icon>
+            {{ p.favorite ? 'Đã thích' : 'Yêu thích' }}
+          </ion-button>
+          <ion-button size="small" color="danger" (click)="remove(p)">
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            Xoá
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-list *ngIf="view === 'list'" inset="true">
+    <ion-item-sliding *ngFor="let p of products(); trackBy: trackById" #sliding>
+      <ion-item button detail="true">
+        <ion-avatar slot="start" class="overflow-hidden">
+          <img *ngIf="p.image" [src]="p.image" alt="" />
+        </ion-avatar>
+        <ion-label>
+          <h3 class="font-medium flex items-center gap-2">
+            {{ p.name }}
+            <ion-badge color="primary">{{ p.price | currency:'USD':'symbol':'1.0-0' }}</ion-badge>
+          </h3>
+          <p class="opacity-70">{{ p.desc }}</p>
+        </ion-label>
+        <ion-icon slot="end" [name]="p.favorite ? 'heart' : 'heart-outline'"></ion-icon>
+      </ion-item>
+
+      <ion-item-options side="start">
+        <ion-item-option color="primary" (click)="toggleFavorite(p, sliding)">
+          <ion-icon slot="icon-only" [name]="p.favorite ? 'heart' : 'heart-outline'"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="remove(p, sliding)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+</ion-content>
+<app-footer></app-footer>
